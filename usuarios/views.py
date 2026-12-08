@@ -20,7 +20,7 @@ def staff_required(view_func):
             return redirect('login')
         if not request.user.is_staff:
             messages.error(request, 'Acesso restrito a administradores.')
-            return redirect('meus_dados')
+            return redirect('dashboard_usuario')
         return view_func(request, *args, **kwargs)
     return _wrapped_view
 
@@ -312,9 +312,12 @@ def usuario_editar(request, id):
 
 
 @login_required
-def meus_dados(request):
+def dashboard_usuario(request):
     cliente = Cliente.objects.filter(usuario=request.user).first()
     endereco = Endereco.objects.filter(cliente=cliente).first() if cliente else None
+    pedidos_recentes = Pedido.objects.filter(cliente=cliente).order_by('-data_pedido')[:5] if cliente else []
+    total_pedidos = Pedido.objects.filter(cliente=cliente).count() if cliente else 0
+
 
     if request.method == 'POST':
         if cliente:
@@ -344,11 +347,13 @@ def meus_dados(request):
                 )
 
             messages.success(request, 'Seus dados foram atualizados com sucesso!')
-            return redirect('meus_dados')
+            return redirect('dashboard_usuario')
 
     context = {
-        'cliente': cliente,
-        'endereco': endereco,
-        'pagina': 'meus_dados'
+    'cliente': cliente,
+    'endereco': endereco,
+    'pedidos_recentes': pedidos_recentes,
+    'total_pedidos': total_pedidos,
+    'pagina': 'dashboard_usuario',
     }
-    return render(request, 'privado/meus_dados.html', context)
+    return render(request, 'privado/dashboard.html', context)

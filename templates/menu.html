@@ -32,19 +32,20 @@
       <!-- </a> -->
     </div>
 
-    <div class="nav-buttons">
-      {% if user.is_authenticated %}
-      {% if user.is_staff %}
-      <a href="{% url 'painel' %}" class="btn-nav" aria-label="Acessar painel administrativo">Meu Painel</a>
-      {% else %}
-      <a href="{% url 'meus_dados' %}" class="btn-nav" aria-label="Acessar meus dados cadastrais">Meus Dados</a>
-      {% endif %}
-      <a href="{% url 'logout' %}" class="btn-nav" aria-label="Sair da conta">Sair</a>
-      {% else %}
-      <a href="{% url 'login' %}" class="btn-nav" aria-label="Fazer login">Entrar</a>
-      <a href="{% url 'cadastro' %}" class="btn-nav" aria-label="Cadastrar nova conta">Cadastrar</a>
-      {% endif %}
-    </div>
+<div class="nav-buttons">
+    {% if user.is_authenticated %}
+        {% if user.is_staff %}
+            <a href="{% url 'painel' %}" class="btn-nav">Meu Painel</a>
+        {% else %}
+            <a href="{% url 'dashboard_usuario' %}" class="btn-nav">Minha Conta</a>
+        {% endif %}
+
+        <a href="{% url 'logout' %}" class="btn-nav">Sair</a>
+    {% else %}
+        <a href="{% url 'login' %}" class="btn-nav">Entrar</a>
+        <a href="{% url 'cadastro' %}" class="btn-nav">Cadastrar</a>
+    {% endif %}
+</div>
 
   </div>
 

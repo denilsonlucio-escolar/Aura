@@ -1,60 +1,91 @@
+
 {% extends 'base.html' %}
 
 {% load static %}
 
-{% block titulo %} Login {% endblock %}
+{% block titulo %}Login{% endblock %}
 
 {% block estilo %}
-<link rel="stylesheet" href="{% static 'assets/css/login.css' %}" />
+<link rel="stylesheet" href="{% static 'assets/css/autenticacao.css' %}">
 {% endblock %}
 
-{% block scripts %} 
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const params = new URLSearchParams(window.location.search);
-
-    if (params.get('cadastro') === 'sucesso') {
-      const form = document.getElementById('form-login');
-
-      const aviso = document.createElement('div');
-      aviso.className = 'alerta alerta-sucesso';
-      aviso.textContent = 'Cadastro realizado com sucesso! Faça login para continuar.';
-
-      form.parentNode.insertBefore(aviso, form);
-    }
-  });
-</script>
+{% block scripts %}
+<script src="{% static 'assets/js/autenticacao.js' %}" defer></script>
 {% endblock %}
 
 {% block conteudo %}
 
-<main class="login-area">
-  <section class="login-container">
+<main class="container">
 
-    <div class="login-box">
-      <h1>Já sou cliente</h1>
+    <div class="form-box">
 
-      {% include 'mensagens.html' %}
+        <form id="form-login" method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
 
-      <form id="form-login" method="POST" action="{% url 'login' %}">
-        {% csrf_token %}
+            <h1>Entrar na minha conta</h1>
 
-        <input type="text" id="username" name="username" placeholder="Usuário" aria-label="Usuário" required>
+            {% include 'mensagens.html' %}
 
-        <div class="senha-input">
-          <input type="password" id="password" name="password" placeholder="Senha" aria-label="Senha" required>
-          <span class="mostrar-senha" role="button" tabindex="0" aria-label="Alternar visibilidade da senha">👁️</span>
-        </div>
+            <h2>Dados de acesso</h2>
 
-        <a href="#" class="link-senha">Esqueci minha senha</a>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Nome de usuário"
+                aria-label="Nome de usuário"
+                required
+            >
 
-        <button type="submit" class="botao primario">
-          Acessar conta
-        </button>
-      </form>
+            <div class="senha-input">
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Senha"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="mostrar-senha"
+                    aria-label="Mostrar senha"
+                    aria-pressed="false"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="19"
+                        height="19"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </button>
+            </div>
+
+            <button type="submit">
+                Acessar conta
+            </button>
+
+            <p>
+              <a href="#" class="link-senha">Esqueci minha senha</a>
+            </p>
+
+            <p>
+                Ainda não possui uma conta?
+                <a href="{% url 'cadastro' %}">Cadastre-se</a>
+            </p>
+
+        </form>
+
     </div>
 
-  </section>
 </main>
 
 {% endblock %}

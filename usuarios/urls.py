@@ -13,7 +13,7 @@ urlpatterns = [
     path('usuarios/editar/<int:id>/', usuario_editar, name='usuario_editar'),
     path('usuarios/excluir/<int:id>/', usuario_delete, name='usuario_delete'),
 
-    path('meus_dados/', meus_dados, name='meus_dados'),
+    path('dashboard/', dashboard_usuario, name='dashboard_usuario'),
 
     path('painel/', painel, name='painel')
 ]

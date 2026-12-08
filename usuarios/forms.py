@@ -5,28 +5,19 @@ from .models import Cliente, Endereco
 from PIL import Image
 
 class CadastroForm(forms.ModelForm):
-    password = forms.CharField(widget=forms.PasswordInput)
-    nome = forms.CharField()
-    sobrenome = forms.CharField()
-
-    sexo = forms.ChoiceField(
-        choices=[('', '---'), ('F', 'Feminino'), ('M', 'Masculino')],
-        required=False
+    username = forms.CharField(required=True)
+    email = forms.EmailField(required=True)
+    password = forms.CharField(
+        widget=forms.PasswordInput,
+        required=True
     )
 
-    dia = forms.CharField(required=False)
-    mes = forms.CharField(required=False)
-    ano = forms.CharField(required=False)
-    cpf = forms.CharField(required=False)
-    telefone = forms.CharField(required=False)
+    nome = forms.CharField(required=True)
+    sobrenome = forms.CharField(required=True)
 
-    cep = forms.CharField(required=False)
-    estado = forms.CharField(required=False)
-    cidade = forms.CharField(required=False)
-    bairro = forms.CharField(required=False)
-    rua = forms.CharField(required=False)
-    numero = forms.CharField(required=False)
-    complemento = forms.CharField(required=False)
+    class Meta:
+        model = User
+        fields = ['username', 'email']
 
     class Meta:
         model = User
