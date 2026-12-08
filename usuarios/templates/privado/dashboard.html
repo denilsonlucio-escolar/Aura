@@ -8,6 +8,10 @@
 <link rel="stylesheet" href="{% static 'assets/css/dashboard_usuario.css' %}">
 {% endblock %}
 
+{% block scripts %}
+<script src="{% static 'assets/js/viacep.js' %}" ></script>
+{% endblock %}
+
 {% block conteudo %}
 
 <main class="dashboard-container">
@@ -200,43 +204,43 @@
 
                     <div class="campo">
                         <label>CEP</label>
-                        <input type="text" name="cep"
+                        <input type="text" name="cep" id="cep"
                             value="{{ endereco.cep|default:'' }}">
                     </div>
 
                     <div class="campo">
                         <label>Rua</label>
-                        <input type="text" name="rua"
+                        <input type="text" name="rua" id="rua"
                             value="{{ endereco.rua|default:'' }}">
                     </div>
 
                     <div class="campo">
                         <label>Número</label>
-                        <input type="text" name="numero"
+                        <input type="text" name="numero" id="numero"
                             value="{{ endereco.numero|default:'' }}">
                     </div>
 
                     <div class="campo">
                         <label>Complemento</label>
-                        <input type="text" name="complemento"
+                        <input type="text" name="complemento" id="complemento"
                             value="{{ endereco.complemento|default:'' }}">
                     </div>
 
                     <div class="campo">
                         <label>Bairro</label>
-                        <input type="text" name="bairro"
+                        <input type="text" name="bairro" id="bairro"
                             value="{{ endereco.bairro|default:'' }}">
                     </div>
 
                     <div class="campo">
                         <label>Cidade</label>
-                        <input type="text" name="cidade"
+                        <input type="text" name="cidade" id="cidade"
                             value="{{ endereco.cidade|default:'' }}">
                     </div>
 
                     <div class="campo">
                         <label>Estado</label>
-                        <input type="text" name="estado"
+                        <input type="text" name="estado" id="estado"
                             value="{{ endereco.estado|default:'' }}">
                     </div>
 

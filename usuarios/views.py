@@ -312,48 +312,70 @@ def usuario_editar(request, id):
 
 
 @login_required
+
+@login_required
 def dashboard_usuario(request):
     cliente = Cliente.objects.filter(usuario=request.user).first()
-    endereco = Endereco.objects.filter(cliente=cliente).first() if cliente else None
-    pedidos_recentes = Pedido.objects.filter(cliente=cliente).order_by('-data_pedido')[:5] if cliente else []
-    total_pedidos = Pedido.objects.filter(cliente=cliente).count() if cliente else 0
 
+    endereco = (
+        Endereco.objects.filter(cliente=cliente).first()
+        if cliente else None
+    )
 
-    if request.method == 'POST':
-        if cliente:
+    pedidos_recentes = (
+        Pedido.objects.filter(cliente=cliente).order_by('-data_pedido')[:5]
+        if cliente else []
+    )
+
+    total_pedidos = (
+        Pedido.objects.filter(cliente=cliente).count()
+        if cliente else 0
+    )
+
+    if request.method == 'POST' and cliente:
+        acao = request.POST.get('acao')
+
+        if acao == 'dados':
             cliente.nome = request.POST.get('nome', cliente.nome)
             cliente.sobrenome = request.POST.get('sobrenome', cliente.sobrenome)
             cliente.telefone = request.POST.get('telefone', cliente.telefone)
             cliente.cpf = request.POST.get('cpf', cliente.cpf)
             cliente.save()
 
+            messages.success(request, 'Seus dados foram atualizados!')
+            return redirect('dashboard_usuario')
+
+        elif acao == 'endereco':
+            dados_endereco = {
+                'rua': request.POST.get('rua', ''),
+                'numero': request.POST.get('numero', ''),
+                'complemento': request.POST.get('complemento', ''),
+                'bairro': request.POST.get('bairro', ''),
+                'cidade': request.POST.get('cidade', ''),
+                'estado': request.POST.get('estado', ''),
+                'cep': request.POST.get('cep', ''),
+            }
+
             if endereco:
-                endereco.rua = request.POST.get('rua', endereco.rua)
-                endereco.numero = request.POST.get('numero', endereco.numero)
-                endereco.bairro = request.POST.get('bairro', endereco.bairro)
-                endereco.cidade = request.POST.get('cidade', endereco.cidade)
-                endereco.estado = request.POST.get('estado', endereco.estado)
-                endereco.cep = request.POST.get('cep', endereco.cep)
+                for campo, valor in dados_endereco.items():
+                    setattr(endereco, campo, valor)
+
                 endereco.save()
-            elif request.POST.get('cep'):
+            else:
                 Endereco.objects.create(
                     cliente=cliente,
-                    rua=request.POST.get('rua', ''),
-                    numero=request.POST.get('numero', ''),
-                    bairro=request.POST.get('bairro', ''),
-                    cidade=request.POST.get('cidade', ''),
-                    estado=request.POST.get('estado', ''),
-                    cep=request.POST.get('cep', '')
+                    **dados_endereco
                 )
 
-            messages.success(request, 'Seus dados foram atualizados com sucesso!')
+            messages.success(request, 'Endereço atualizado com sucesso!')
             return redirect('dashboard_usuario')
 
     context = {
-    'cliente': cliente,
-    'endereco': endereco,
-    'pedidos_recentes': pedidos_recentes,
-    'total_pedidos': total_pedidos,
-    'pagina': 'dashboard_usuario',
+        'cliente': cliente,
+        'endereco': endereco,
+        'pedidos_recentes': pedidos_recentes,
+        'total_pedidos': total_pedidos,
+        'pagina': 'dashboard_usuario',
     }
+
     return render(request, 'privado/dashboard.html', context)
