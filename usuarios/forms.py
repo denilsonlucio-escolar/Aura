@@ -17,11 +17,6 @@ class UsuarioForm(forms.Form):
     username = forms.CharField()
     email = forms.EmailField()
 
-    password = forms.CharField(
-        widget=forms.PasswordInput(),
-        required=False
-    )
-
     nome = forms.CharField()
     sobrenome = forms.CharField()
 
@@ -40,3 +35,9 @@ class UsuarioForm(forms.Form):
     rua = forms.CharField(required=False)
     numero = forms.CharField(required=False)
     complemento = forms.CharField(required=False)
+
+    is_staff = forms.BooleanField(
+        required=False,
+        label='Permissão de administrador',
+        widget=forms.CheckboxInput()
+    )

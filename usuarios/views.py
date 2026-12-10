@@ -204,55 +204,12 @@ def usuarios(request):
 
 
 @staff_required
-def add_usuario(request):
-    form = UsuarioForm(request.POST or None)
-
-    context = {
-        "pagina": "usuarios_1",
-        "form": form,
-    }
-
-    if request.method == "POST":
-        if form.is_valid():
-            username = form.cleaned_data["username"]
-            email = form.cleaned_data["email"]
-
-            if User.objects.filter(username=username).exists():
-                messages.error(request, "Usuário já existe.")
-                return render(request, "privado/add_usuario.html", context)
-
-            if User.objects.filter(email=email).exists():
-                messages.error(request, "E-mail já cadastrado.")
-                return render(request, "privado/add_usuario.html", context)
-
-            usuario = User.objects.create_user(
-                username=username,
-                email=email,
-                password=form.cleaned_data["password"]
-            )
-
-            Cliente.objects.create(
-                usuario=usuario,
-                nome=form.cleaned_data["nome"],
-                sobrenome=form.cleaned_data["sobrenome"],
-                cpf=form.cleaned_data.get("cpf") or "",
-                telefone=form.cleaned_data.get("telefone") or "",
-                sexo=form.cleaned_data.get("sexo") or "",
-                email=email
-            )
-
-            messages.success(request, "Usuário cadastrado com sucesso.")
-            return redirect("usuarios")
-
-    return render(request, "privado/add_usuario.html", context)
-
-
-@staff_required
 def usuario_delete(request, id):
     usuario = get_object_or_404(User, pk=id)
     usuario.delete()
     messages.success(request, 'Usuário removido.')
     return redirect('usuarios')
+
 
 
 @staff_required
@@ -279,17 +236,24 @@ def usuario_editar(request, id):
         "rua": endereco.rua if endereco else "",
         "numero": endereco.numero if endereco else "",
         "complemento": endereco.complemento if endereco else "",
+        "is_staff": usuario.is_staff,
     }
 
-    form = UsuarioForm(
-        request.POST or None,
-        initial=dados
-    )
+    form = UsuarioForm(request.POST or None, initial=dados)
+
+    editando_propria_conta = usuario.pk == request.user.pk
+
+    if editando_propria_conta:
+        form.fields["is_staff"].disabled = True
 
     if request.method == "POST":
         if form.is_valid():
             usuario.username = form.cleaned_data["username"]
             usuario.email = form.cleaned_data["email"]
+
+            if not editando_propria_conta:
+                usuario.is_staff = form.cleaned_data["is_staff"]
+
             usuario.save()
 
             if cliente:
@@ -309,9 +273,6 @@ def usuario_editar(request, id):
     }
 
     return render(request, "privado/add_usuario.html", context)
-
-
-@login_required
 
 @login_required
 def dashboard_usuario(request):

@@ -1,12 +1,13 @@
+
 {% extends 'privado/base.html' %}
 
 {% block conteudo %}
 <main class="main">
 
     <div>
-        <h1 class="page-title">Cadastrar Usuário</h1>
+        <h1 class="page-title">Editar Usuário</h1>
         <p class="page-subtitle">
-            Preencha as informações do usuário.
+            Atualize as informações do usuário.
         </p>
     </div>
 
@@ -21,7 +22,6 @@
         <div class="section-card-body">
 
             <form method="POST">
-
                 {% csrf_token %}
 
                 <div class="form-section">
@@ -37,12 +37,6 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Senha</label>
-                        {{ form.password }}
-                    </div>
-
-
-                    <div class="form-group">
                         <label>Nome</label>
                         {{ form.nome }}
                     </div>
@@ -51,7 +45,6 @@
                         <label>Sobrenome</label>
                         {{ form.sobrenome }}
                     </div>
-
 
                     <div class="form-group">
                         <label>CPF</label>
@@ -63,74 +56,24 @@
                         {{ form.telefone }}
                     </div>
 
-
                     <div class="form-group">
                         <label>Sexo</label>
                         {{ form.sexo }}
                     </div>
 
-
-                    <div class="form-group">
-                        <label>Dia de nascimento</label>
-                        {{ form.dia }}
-                    </div>
-
-                    <div class="form-group">
-                        <label>Mês de nascimento</label>
-                        {{ form.mes }}
-                    </div>
-
-                    <div class="form-group">
-                        <label>Ano de nascimento</label>
-                        {{ form.ano }}
-                    </div>
-
-
-                    <div class="form-group">
-                        <label>CEP</label>
-                        {{ form.cep }}
-                    </div>
-
-                    <div class="form-group">
-                        <label>Estado</label>
-                        {{ form.estado }}
-                    </div>
-
-
-                    <div class="form-group">
-                        <label>Cidade</label>
-                        {{ form.cidade }}
-                    </div>
-
-                    <div class="form-group">
-                        <label>Bairro</label>
-                        {{ form.bairro }}
-                    </div>
-
-
-                    <div class="form-group">
-                        <label>Rua</label>
-                        {{ form.rua }}
-                    </div>
-
-                    <div class="form-group">
-                        <label>Número</label>
-                        {{ form.numero }}
-                    </div>
-
-
                     <div class="form-group full">
-                        <label>Complemento</label>
-                        {{ form.complemento }}
+                        <label>
+                            {{ form.is_staff }}
+                            Permissão de administrador
+                        </label>
                     </div>
 
                 </div>
 
-
                 <div class="form-actions">
 
                     <button type="submit" class="btn-form-primary">
-                        Salvar Usuário
+                        Salvar Alterações
                     </button>
 
                     <a href="{% url 'usuarios' %}" class="btn-form-secondary">
@@ -138,7 +81,6 @@
                     </a>
 
                 </div>
-
 
             </form>
 

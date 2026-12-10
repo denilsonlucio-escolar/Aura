@@ -1,10 +1,4 @@
-<<<<<<< HEAD
-/* =========================
-   RESET
-========================= */
 
-=======
->>>>>>> b3f5752564178900cd89ddb174918ee454616650
 * {
   margin: 0;
   padding: 0;
@@ -321,9 +315,6 @@ body {
   border-color: #dc2626;
 
   color: #fca5a5;
-<<<<<<< HEAD
-}
-=======
 }
 
 /* ==========================================================================
@@ -537,4 +528,4 @@ body.body-privado {
 .btn-action-primary { background-color: #2563eb; color: #fff !important; }
 .btn-action-edit { background-color: rgba(59, 130, 246, 0.2); color: #60a5fa !important; }
 .btn-action-delete { background-color: rgba(239, 68, 68, 0.2); color: #f87171 !important; }
->>>>>>> b3f5752564178900cd89ddb174918ee454616650
+

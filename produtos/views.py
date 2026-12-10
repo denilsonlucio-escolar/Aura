@@ -10,7 +10,7 @@ def staff_required(view_func):
             return redirect('login')
         if not request.user.is_staff:
             messages.error(request, 'Acesso restrito a administradores.')
-            return redirect('meus_dados')
+            return redirect('dashboard_usuario')
         return view_func(request, *args, **kwargs)
     return _wrapped_view
 
